@@ -1,0 +1,2 @@
+The workspace repo has a CLAUDE.md file, instructing Claude on your preferences. It should contain instructions common to all your Zephyr projects.
+The project repo (which becomes the app subfolder in the workspace) also has a CLAUDE.md file. There you can add project-specific instructions.
