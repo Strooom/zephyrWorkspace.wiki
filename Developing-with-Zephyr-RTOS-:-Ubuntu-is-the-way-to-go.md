@@ -1,0 +1,2 @@
+After writing device drivers over and over again for different hardware platforms, I realized there must be a better way. And the Zephyr appeared.
+I was intrigued by the general idea of it, as well as its features and decided to invest some time to climb the learning curve.
