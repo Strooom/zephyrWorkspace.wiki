@@ -1,5 +1,5 @@
 When using WSL2 you have basically an Ubuntu running as a virtual machine under Windows.  
-Now when you plug in a USB device, it is detected by Windows and made available under Windows. But as were developing we are mostly in the Ubuntu environment, so we need the USB device there. In order to make your USB device show up under Ubuntu, take the following steps 👍 
+Now when you plug in a USB device, it is detected by Windows and made available under Windows. But as we are developing we are mostly in the Ubuntu environment, so we need the USB device there. In order to make your USB device show up under Ubuntu, take the following steps:
 ## 1
 in Windows, terminal (Powershell), run the command ```usbipd list``` which will list available devices, eg.
 ```
@@ -19,7 +19,7 @@ Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 ```
 
 ## 2
-Then make this device shareable with ```usbipd bind --busid 9-3``` 
+Then **share** this device with ```usbipd bind --busid 9-3``` 
 You will now see 
 ```
 Connected:
@@ -29,7 +29,7 @@ BUSID  VID:PID    DEVICE                                                        
 ```
 
 ## 3
-Then attach this device to your WSL Ubuntu with ```usbipd attach --wsl --busid 9-3```  
+Then **attach **this device to your WSL Ubuntu with ```usbipd attach --wsl --busid 9-3```  
 You will hear the 'sub disconnect' sound, as the device is being disconnected from Windows and Attached to WSL.
 The device list now shows
 ```
