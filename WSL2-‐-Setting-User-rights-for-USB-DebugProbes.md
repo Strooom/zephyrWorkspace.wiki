@@ -31,7 +31,8 @@ SUBSYSTEMS=="usb", ATTRS{idVendor}=="1366", ATTRS{idProduct}=="1020", MODE="0666
 
 Note that I'm adding four devices, two with vendor 0483 (ST Microelectronics) but with different productIds, as different variants of the debugprobes, will have different productIds. I am also adding the Ids for a BlackMagic probe and my Segger J-Link. The idea is to add all possible productIds of the devices you have, so they all work.
 
-To make the new rules effective, run ```
+To make the new rules effective, run 
+```
 sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
