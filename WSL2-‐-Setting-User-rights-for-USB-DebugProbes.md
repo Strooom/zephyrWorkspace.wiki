@@ -1,7 +1,6 @@
 Under WSL/Ubuntu, USD devices require permissions to be used.
 This can be set up once by adding a 'rules' file, which sets the permissions for your debug probes.  
-## 1
-Find the vendor and product IDs of the devices you want to use
+## 1. Find the vendor and product IDs
 ### Windows
 ```usbipd list``` and get ```9-3    0483:374e  ST-Link Debug, USB Mass Storage Device, STMicroelectronic...  Attached```
 
@@ -14,8 +13,10 @@ Another way to find out is when you run ```west flash```, it will show what devi
 0483 is the VendorID,  
 374E is the ProductId.
 
-## 2
-Now you need a rules file ```/etc/udev/rules.d/49-stlink.rules```  
+Note : These IDs are hardwired into the device, so they won't change.
+
+## 2. Create rules file
+```/etc/udev/rules.d/49-stlink.rules```  
 Inside this file you out a list of all your devices : 
 ```
 # ST-Link V3MINI
