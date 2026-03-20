@@ -68,3 +68,29 @@ Let's explain this config file, so you can adapt it to your needs:
 ```"runToEntryPoint": "main"``` : After flashing and reset, GDB automatically runs until it hits main() — so you land at the start of your application code, not deep in the Zephyr startup sequence.
 
 ```"showDevDebugOutput": "none"``` : Controls how much Cortex-Debug's internal GDB communication is shown in the output panel. "none" keeps the console clean; use "raw" or "parsed" to troubleshoot connection issues.
+
+
+## BlackMagicProbe
+I also got debugging working with the blackmagicprobe. It requires a slightly different launch.json compared to jlink:
+```
+{
+      "name": "Debug (Black Magic Probe)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "bmp",
+      "device": "STM32WLE5JC",
+      "interface": "swd",
+      "BMPGDBSerialPort": "/dev/ttyACM0",
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "gdbPath": "/home/strooom/projects/zephyr/sdks/zephyr-sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+      "svdFile": "${workspaceFolder}/svd/stm32wle5.svd",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "none"
+    }
+```
+
+Note : It is possible to have multiple configs in a single launch.json file. You can then select the one you want as follows:
+* switch to run and debug in VSCode (left toolbar)
+* next to the green 'play' button, to start the debugger, select the correct config from the dropdown listbox.
+
+<img width="487" height="465" alt="image" src="https://github.com/user-attachments/assets/ab4d9398-8917-41b0-b8cc-86cef79ec69c" />
