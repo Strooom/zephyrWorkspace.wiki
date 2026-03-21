@@ -94,3 +94,33 @@ Note : It is possible to have multiple configs in a single launch.json file. You
 * next to the green 'play' button, to start the debugger, select the correct config from the dropdown listbox.
 
 <img width="487" height="465" alt="image" src="https://github.com/user-attachments/assets/ab4d9398-8917-41b0-b8cc-86cef79ec69c" />
+
+
+## ST-Link
+Here is how to configure for debugging using an ST-Link debugprobe. This requires OpenOCD, but it is already installed in the zephyr SDK. It was not found in PATH, so I added an absolute path to openocd.  
+OpenOCD also needs to be a recent version, which supports your SOC. In my example  
+```/home/strooom/projects/zephyr/sdks/zephyr-sdk-0.17.4/sysroots/x86_64-pokysdk-linux/usr/bin/openocd --version```  
+resulted in  
+```Open On-Chip Debugger 0.12.0-01018-gb89d626c6 (2025-08-15-10:01)```  
+which does support STM32WL family.
+
+```
+   {
+      "name": "Debug (ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "device": "STM32WLE5JC",
+      "interface": "swd",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32wlx.cfg"
+      ],
+      "serverpath": "/home/strooom/projects/zephyr/sdks/zephyr-sdk-0.17.4/sysroots/x86_64-pokysdk-linux/usr/bin/openocd",
+      "executable": "${workspaceFolder}/build/zephyr/zephyr.elf",
+      "gdbPath": "/home/strooom/projects/zephyr/sdks/zephyr-sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+      "svdFile": "${workspaceFolder}/svd/stm32wle5.svd",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "none"
+    }
+```
